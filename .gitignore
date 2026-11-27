@@ -1,0 +1,37 @@
+# Kişisel: Arkadaş adları, mesajlar, varsa bot anahtarı
+ayarlar.json
+durum.json
+kayit.log
+# Sohbet içeriği barındırır
+hatalar/
+incele*.html
+__pycache__/
+durum.yedek.json
+durum.kilit
+kayit.log.1
+*.tmp
+robot.kilit
+arayuz.json
+yedek-*/
+.venv/
+build/
+dist/
+*.spec
+guncel.tmp
+dist-yeni/
+rapor/.wrangler/
+# Tarayıcı profilleri: Çerez ve oturum barındırır
+pencere/
+profil/
+*.yedek-*
+ayar.kilit
+# Android derleme ciktilari
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+# Geri bildirim derlemesi: gizli anahtar ve raporlar
+rapor/.derleme_anahtari
+geri-bildirimler-*.md
+dist-yayin/

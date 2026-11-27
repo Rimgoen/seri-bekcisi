@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seri Bekçisi</title>
+<style>
+  :root {
+    --zemin: #0b0a10; --kart: #15121d; --kart2: #1d1828; --cizgi: #2a2436;
+    --yazi: #f6f2ff; --soluk: #a69db8; --cok-soluk: #6f6780;
+    --alev1: #ff3d00; --alev2: #ff7a18; --alev3: #ffb347;
+    --yesil: #34d399; --sari: #fbbf24; --kirmizi: #f87171;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--zemin); color: var(--yazi);
+    font-family: Roboto, "Segoe UI", system-ui, sans-serif; font-size: 16px; }
+  body { padding: 0 18px 40px; min-height: 100vh;
+    background: radial-gradient(120% 60% at 10% -10%, rgba(255,122,24,.22), transparent 60%), var(--zemin); }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+
+  header { display: flex; align-items: center; gap: 10px; padding: 18px 2px 8px; }
+  header svg { width: 30px; height: 38px; }
+  header h1 { font-size: 22px; font-weight: 800; letter-spacing: -.3px; margin: 0; flex: 1; }
+  .surum { font-size: 12px; color: var(--cok-soluk); }
+
+  .uyari { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px;
+    background: rgba(251,191,36,.10); border: 1px solid rgba(251,191,36,.35); margin: 10px 0; font-size: 14px; line-height: 1.4; }
+  .uyari.yeni { background: rgba(255,122,24,.10); border-color: rgba(255,122,24,.45); }
+  .uyari.kirmizi { background: rgba(248,113,113,.10); border-color: rgba(248,113,113,.4); }
+  .uyari b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .uyari button { margin-left: auto; white-space: nowrap; padding: 9px 14px; border-radius: 12px;
+    background: var(--yazi); color: #120f18; font-weight: 700; font-size: 14px; }
+
+  .kahraman { margin-top: 10px; padding: 22px 20px 20px; border-radius: 24px; text-align: center;
+    background: linear-gradient(160deg, #1c1626, #120f18); border: 1px solid var(--cizgi); position: relative; overflow: hidden; }
+  .kahraman::before { content: ""; position: absolute; inset: -40% -20% auto; height: 220px;
+    background: radial-gradient(closest-side, rgba(255,122,24,.28), transparent); pointer-events: none; }
+  .halka { position: relative; width: 168px; height: 168px; margin: 0 auto 10px; }
+  .halka svg.cember { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .halka .ic { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; }
+  .halka .ic svg { width: 44px; height: 56px; margin-bottom: 2px; }
+  .sayi { font-size: 34px; font-weight: 800; letter-spacing: -1px; }
+  .sayi small { font-size: 20px; color: var(--soluk); font-weight: 600; }
+  .alt-yazi { color: var(--soluk); font-size: 14px; margin: 2px 0 18px; min-height: 20px; }
+  .calisiyor .halka .ic svg { animation: titre 1.2s ease-in-out infinite; transform-origin: 50% 100%; }
+  @keyframes titre { 0%,100% { transform: scale(1) } 50% { transform: scale(1.08, .94) rotate(-2deg) } }
+
+  .ana-dugme { width: 100%; padding: 17px; border-radius: 18px; font-size: 18px; font-weight: 800;
+    background: linear-gradient(90deg, var(--alev1), var(--alev2) 55%, var(--alev3)); color: #1a0d05;
+    box-shadow: 0 10px 30px -10px rgba(255,90,20,.7); }
+  .ana-dugme:disabled { background: var(--kart2); color: var(--cok-soluk); box-shadow: none; }
+
+  .kart { margin-top: 14px; padding: 16px 18px; border-radius: 20px; background: var(--kart); border: 1px solid var(--cizgi); }
+  .satir { display: flex; align-items: center; gap: 14px; }
+  .satir .metin { flex: 1; }
+  .satir .metin b { display: block; font-size: 16px; }
+  .satir .metin span { font-size: 13px; color: var(--soluk); line-height: 1.4; }
+  .anahtar { width: 52px; height: 30px; border-radius: 30px; background: var(--kart2); border: 1px solid var(--cizgi);
+    position: relative; flex: none; transition: background .2s; }
+  .anahtar::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--soluk); transition: transform .2s, background .2s; }
+  .anahtar.acik { background: linear-gradient(90deg, var(--alev1), var(--alev2)); border-color: transparent; }
+  .anahtar.acik::after { transform: translateX(22px); background: #fff; }
+
+  .baslik { display: flex; align-items: baseline; gap: 8px; margin: 26px 2px 10px; }
+  .baslik h2 { font-size: 17px; margin: 0; flex: 1; }
+  .baslik .sayac { color: var(--cok-soluk); font-size: 13px; }
+  .kucuk { padding: 8px 12px; border-radius: 12px; background: var(--kart2); border: 1px solid var(--cizgi);
+    font-size: 13px; font-weight: 600; color: var(--yazi); }
+
+  .kisi { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px;
+    background: var(--kart); border: 1px solid var(--cizgi); margin-bottom: 8px; width: 100%; text-align: left; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    font-weight: 800; font-size: 17px; color: #fff; }
+  .kisi .ad { flex: 1; min-width: 0; }
+  .kisi .ad b { display: block; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kisi .ad span { font-size: 12px; color: var(--cok-soluk); }
+  .rozet { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+  .rozet.gitti { color: var(--yesil); background: rgba(52,211,153,.12); }
+  .rozet.bekliyor { color: var(--soluk); background: var(--kart2); }
+  .rozet.kilitli { color: var(--sari); background: rgba(251,191,36,.12); }
+  .bos { text-align: center; padding: 26px 16px; color: var(--soluk); font-size: 14px; line-height: 1.5;
+    border: 1px dashed var(--cizgi); border-radius: 18px; }
+
+  .alt-baglantilar { display: flex; gap: 10px; margin-top: 22px; }
+  .alt-baglantilar button { flex: 1; padding: 13px; border-radius: 14px; background: var(--kart); border: 1px solid var(--cizgi);
+    font-size: 14px; color: var(--soluk); font-weight: 600; }
+
+  .kunye { text-align: center; color: var(--cok-soluk); font-size: 12px; margin-top: 18px; }
+  .sayac-yazi { text-align: right; font-size: 12px; color: var(--cok-soluk); margin-top: 6px; }
+  .perde { position: fixed; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
+  .perde.acik { opacity: 1; pointer-events: auto; }
+  .sayfa { position: fixed; left: 0; right: 0; bottom: 0; max-height: 86vh; overflow: auto; z-index: 11;
+    background: #17131f; border-radius: 26px 26px 0 0; border-top: 1px solid var(--cizgi);
+    padding: 10px 20px 28px; transform: translateY(105%); transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .sayfa.acik { transform: none; }
+  .sayfa .tutamak { width: 40px; height: 5px; border-radius: 5px; background: var(--cizgi); margin: 4px auto 14px; }
+  .sayfa h3 { margin: 0 0 6px; font-size: 20px; }
+  .sayfa p { color: var(--soluk); font-size: 14px; line-height: 1.5; margin: 6px 0 14px; }
+  .sayfa .dugmeler { display: grid; gap: 10px; margin-top: 14px; }
+  .ikincil { padding: 15px; border-radius: 16px; background: var(--kart2); border: 1px solid var(--cizgi); font-weight: 700; }
+  .tehlike { color: var(--kirmizi); }
+  .mesajlar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mesajlar span { padding: 8px 12px; border-radius: 12px; background: var(--kart2); font-size: 14px; }
+  textarea { width: 100%; min-height: 120px; border-radius: 14px; background: var(--kart2); color: var(--yazi);
+    border: 1px solid var(--cizgi); padding: 12px; font: inherit; font-size: 15px; }
+  .secim { display: flex; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--cizgi); font-size: 16px; }
+  .secim input { width: 22px; height: 22px; accent-color: var(--alev2); }
+  pre { white-space: pre-wrap; word-break: break-word; font-size: 12px; color: var(--soluk); background: var(--kart2);
+    padding: 12px; border-radius: 14px; max-height: 55vh; overflow: auto; }
+
+  .bildirim { position: fixed; left: 18px; right: 18px; bottom: 22px; z-index: 20; padding: 14px 16px; border-radius: 16px;
+    background: #f6f2ff; color: #15111c; font-weight: 600; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+    transform: translateY(150%); transition: transform .25s; }
+  .bildirim.acik { transform: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="aD" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff3d00"/><stop offset=".6" stop-color="#ff7a18"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+    <linearGradient id="aI" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd166"/><stop offset="1" stop-color="#fff3c4"/></linearGradient>
+    <linearGradient id="hG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d00"/><stop offset="1" stop-color="#ffb347"/></linearGradient>
+    <symbol id="alev" viewBox="0 0 100 130">
+      <path d="M50 4 C58 30 86 44 86 82 C86 108 70 126 50 126 C30 126 14 108 14 82 C14 60 28 50 32 32 C40 46 44 50 46 54 C48 36 44 20 50 4 Z" fill="url(#aD)"/>
+      <path d="M50 58 C56 74 70 82 70 100 C70 114 61 122 50 122 C39 122 30 114 30 100 C30 88 38 82 42 72 C46 80 48 82 49 84 C50 76 48 68 50 58 Z" fill="url(#aI)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <svg><use href="#alev"/></svg>
+  <h1>Seri Bekçisi</h1>
+  <span class="surum" id="surum"></span>
+</header>
+
+<div id="uyarilar"></div>
+
+<section class="kahraman" id="kahraman">
+  <div class="halka">
+    <svg class="cember" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="#2a2436" stroke-width="10"/>
+      <circle id="yay" cx="60" cy="60" r="52" fill="none" stroke="url(#hG)" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition: stroke-dashoffset .6s"/>
+    </svg>
+    <div class="ic">
+      <svg><use href="#alev"/></svg>
+      <div class="sayi" id="sayi">0<small>/0</small></div>
+    </div>
+  </div>
+  <div class="alt-yazi" id="altYazi">Bugün</div>
+  <button class="ana-dugme" id="gonderDugme" onclick="bugunGonderSor()">🔥 Bugün gönder</button>
+</section>
+
+<section class="kart">
+  <div class="satir">
+    <div class="metin">
+      <b>Otomatik gönderim</b>
+      <span id="otoAciklama">Her gün rastgele bir saatte, telefon cebindeyken.</span>
+    </div>
+    <button class="anahtar" id="otoAnahtar" onclick="otomatikTikla()" aria-label="Otomatik"></button>
+  </div>
+</section>
+
+<div class="baslik">
+  <h2>Seri arkadaşların</h2>
+  <span class="sayac" id="kisiSayac"></span>
+  <button class="kucuk" onclick="listeAc()">Düzenle</button>
+</div>
+<div id="kisiler"></div>
+
+<div class="alt-baglantilar">
+  <button onclick="Seri.iceAktar()">İçe aktar</button>
+  <button onclick="kayitAc()">Kayıt</button>
+  <button onclick="Seri.tiktokAc()">TikTok hesabı</button>
+</div>
+<div class="alt-baglantilar">
+  <button onclick="geriBildirimAc()">💬 Geri bildirim</button>
+</div>
+<p class="kunye" id="kunye"></p>
+
+<div class="perde" id="perde" onclick="kapat()"></div>
+<div class="sayfa" id="sayfa"><div class="tutamak"></div><div id="sayfaIci"></div></div>
+<div class="bildirim" id="bildirim"></div>
+
+<script>
+  const RENKLER = [["#ff3d00","#ffb347"],["#7c3aed","#c084fc"],["#0ea5e9","#67e8f9"],["#10b981","#6ee7b7"],["#e11d48","#fb7185"],["#f59e0b","#fde68a"]];
+  let D = null;
+  const $ = id => document.getElementById(id);
+  const kac = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const bas = ad => { const c = Array.from(ad.trim())[0] || "?"; return kac(c.toLocaleUpperCase("tr")); };
+  const renk = ad => { let h = 0; for (const c of ad) h = (h * 31 + c.codePointAt(0)) >>> 0; return RENKLER[h % RENKLER.length]; };
+
+  function yenile() {
+    try { D = JSON.parse(Seri.durum()); } catch (e) { return; }
+    ciz();
+  }
+
+  function ciz() {
+    $("surum").textContent = "v" + D.surum;
+    $("kunye").textContent = "Seri Bekçisi " + D.surum + " · kurulum " + (D.kurulum || "") + " · ücretsiz, satılmaz";
+    const u = [];
+    if (!D.girisli) u.push(`<div class="uyari kirmizi"><div><b>TikTok'a giriş yap</b>Gönderim için bir kez giriş yapman gerekiyor.</div><button onclick="Seri.tiktokAc()">Giriş</button></div>`);
+    if (D.dogrulama) u.push(`<div class="uyari kirmizi"><div><b>TikTok doğrulama istiyor</b>Bulmacayı kendin çöz; robot sonra devam eder.</div><button onclick="Seri.tiktokAc()">Aç</button></div>`);
+    if (D.bildirimKapali) u.push(`<div class="uyari"><div><b>Bildirimler kapalı</b>Bir sorun olursa haber alamazsın.</div><button onclick="Seri.bildirimAyari()">Aç</button></div>`);
+    const g = D.guncelleme || {};
+    if (g.surum) u.unshift(`<div class="uyari yeni"><div><b>Yeni sürüm: ${kac(g.surum)}</b>${kac(g.notlar || "İyileştirmeler ve düzeltmeler.")}</div><button onclick="guncelleSor()">Güncelle</button></div>`);
+    $("uyarilar").innerHTML = u.join("");
+
+    const oran = D.toplam ? D.gitti / D.toplam : 0;
+    $("yay").style.strokeDashoffset = 326.7 * (1 - oran);
+    $("sayi").innerHTML = `${D.gitti}<small>/${D.toplam}</small>`;
+    $("kahraman").classList.toggle("calisiyor", D.calisiyor);
+    let alt;
+    if (D.calisiyor) alt = "Şu an gönderiyor… telefonu kilitleyebilirsin";
+    else if (D.toplam && D.gitti === D.toplam) alt = "Bugün herkese gitti ✓";
+    else if (D.otomatik && D.sonraki) alt = "Sıradaki otomatik gönderim: " + D.sonraki;
+    else alt = D.toplam ? "Bugün " + (D.toplam - D.gitti) + " kişi bekliyor" : "Önce arkadaşlarını ekle";
+    $("altYazi").textContent = alt;
+    $("gonderDugme").disabled = D.calisiyor || D.bekleyen === 0;
+    $("gonderDugme").textContent = D.calisiyor ? "Gönderiyor…" : "🔥 Bugün gönder";
+
+    $("otoAnahtar").classList.toggle("acik", D.otomatik);
+    $("otoAciklama").textContent = D.otomatik
+      ? "Açık · her gün rastgele bir saatte (en geç 21:00), telefon cebindeyken."
+      : "Kapalı · açınca her gün kendisi gönderir.";
+
+    $("kisiSayac").textContent = D.toplam + "/" + D.sinir;
+    if (!D.kisiler.length) {
+      $("kisiler").innerHTML = `<div class="bos">Henüz kimse yok.<br>“Düzenle” ile TikTok sohbetlerinden seç ya da bilgisayardaki listeyi “İçe aktar”.</div>`;
+      return;
+    }
+    $("kisiler").innerHTML = D.kisiler.map((k, i) => {
+      const [a, b] = renk(k.ad);
+      const rozet = k.durum === "gitti" ? `<span class="rozet gitti">✓ Gitti</span>`
+        : k.durum === "kilitli" ? `<span class="rozet kilitli">Telefondan bak</span>`
+        : `<span class="rozet bekliyor">Bekliyor</span>`;
+      const alt = k.mesajlar.length ? k.mesajlar.length + " özel mesaj" : "emoji";
+      return `<button class="kisi" onclick="kisiAc(${i})">
+        <span class="avatar" style="background:linear-gradient(135deg,${a},${b})">${bas(k.ad)}</span>
+        <span class="ad"><b>${kac(k.ad)}</b><span>${alt}${k.kimlik ? " · 🔒 kimlik" : ""}</span></span>${rozet}</button>`;
+    }).join("");
+  }
+
+  function sayfaAc(html) { $("sayfaIci").innerHTML = html; $("perde").classList.add("acik"); $("sayfa").classList.add("acik"); }
+  function kapat() { $("perde").classList.remove("acik"); $("sayfa").classList.remove("acik"); }
+  // Kısa bilgi göster ve durumu tazele. (Eskiden window.bildir kendini çağırıyordu: sonsuz döngü, 27.11 denetimi.)
+  function goster(m) { const b = $("bildirim"); b.textContent = m; b.classList.add("acik"); clearTimeout(goster.z); goster.z = setTimeout(() => b.classList.remove("acik"), 3200); }
+  function bildir(m) { goster(m); yenile(); }
+
+  function bugunGonderSor() {
+    sayfaAc(`<h3>Bugün gönder</h3>
+      <p>Bugün gitmeyen <b>${D.bekleyen}</b> kişiye şimdi, arka planda gönderilir. Bitince bildirim gelir; bu arada telefonu kilitleyebilirsin.</p>
+      <p>Bugün onlara başka bir yerden (bilgisayar robotu ya da elle) yazdıysan ikinci mesaj olur.</p>
+      <div class="dugmeler"><button class="ana-dugme" onclick="kapat();bildir(Seri.bugunGonder())">Gönder</button>
+      <button class="ikincil" onclick="kapat()">Vazgeç</button></div>`);
+  }
+
+  function otomatikTikla() {
+    if (D.otomatik) { bildir(Seri.otomatik(false, false)); yenile(); return; }
+    if (!D.toplam) { bildir("Önce arkadaşlarını ekle."); return; }
+    sayfaAc(`<h3>Otomatik gönderim</h3>
+      <p>Her gün rastgele bir saatte (en geç 21:00) listedekilere telefon kilitliyken de gönderilir. Gidemeyen yaklaşık bir saat sonra yeniden denenir, 23:30'da son kez.</p>
+      <p><b>Bilgisayardaki robot da açıksa</b> aynı kişiye günde iki mesaj gider.</p>
+      <div class="dugmeler">
+        <button class="ana-dugme" onclick="kapat();bildir(Seri.otomatik(true, true))">Aç, yarından başlasın</button>
+        <button class="ikincil" onclick="kapat();bildir(Seri.otomatik(true, false))">Aç, bugün de göndersin</button>
+        <button class="ikincil" onclick="kapat()">Vazgeç</button></div>`);
+  }
+
+  function kisiAc(i) {
+    const k = D.kisiler[i];
+    window._secili = k.ad;  // Ad sabitlenir: 2 sn'lik tazeleme seçimi başka kişiye kaydıramaz (denetim 27.11)
+    const durum = k.durum === "gitti" ? "Bugün gitti ✓" : k.durum === "kilitli" ? "Bugün gitmiş olabilir; telefondan bak. Bugün yeniden denenmeyecek." : "Bugün henüz gitmedi.";
+    const mesajlar = (k.mesajlar.length ? k.mesajlar : D.emojiler).map(m => `<span>${kac(m)}</span>`).join("");
+    sayfaAc(`<h3>${kac(k.ad)}</h3><p>${durum}${k.kimlik ? "<br>🔒 Kimliği kayıtlı: adını değiştirse de bulunur." : ""}</p>
+      <p style="margin-bottom:8px">${k.mesajlar.length ? "Ona özel mesajlar (her gün biri rastgele):" : "Ortak emojilerden biri gider:"}</p>
+      <div class="mesajlar">${mesajlar}</div>
+      <div class="dugmeler">
+        ${k.durum === "bekliyor" ? `<button class="ana-dugme" onclick="tekSor()">Şimdi yalnız ona gönder</button>` : ""}
+        <button class="ikincil" onclick="mesajDuzenle()">Mesajlarını düzenle</button>
+        <button class="ikincil tehlike" onclick="cikarSor()">Listeden çıkar</button>
+      </div>`);
+  }
+
+  const secili = () => D.kisiler.find(k => k.ad === window._secili);
+  function tekSor() {
+    const k = secili(); if (!k) { kapat(); return; }
+    sayfaAc(`<h3>Yalnız ${kac(k.ad)}</h3><p>Şimdi yalnız ona bir mesaj gider. Bugün ona başka bir yerden yazdıysan ikinci mesaj olur.</p>
+      <div class="dugmeler"><button class="ana-dugme" onclick="kapat();bildir(Seri.tekGonder(window._secili))">Gönder</button>
+      <button class="ikincil" onclick="kapat()">Vazgeç</button></div>`);
+  }
+
+  function mesajDuzenle() {
+    const k = secili(); if (!k) { kapat(); return; }
+    sayfaAc(`<h3>${kac(k.ad)} · mesajlar</h3><p>Her satıra bir mesaj. Boş bırakırsan ortak emojilerden biri gider.</p>
+      <textarea id="mesajAlan">${kac(k.mesajlar.join("\n"))}</textarea>
+      <div class="dugmeler"><button class="ana-dugme" onclick="mesajKaydet()">Kaydet</button>
+      <button class="ikincil" onclick="kapat()">Vazgeç</button></div>`);
+  }
+  function mesajKaydet() {
+    const l = $("mesajAlan").value.split("\n").map(s => s.trim()).filter(Boolean);
+    kapat(); bildir(Seri.mesajlariKaydet(window._secili, JSON.stringify(l)));
+  }
+
+  function cikarSor() {
+    const k = secili(); if (!k) { kapat(); return; }
+    sayfaAc(`<h3>${kac(k.ad)} çıkarılsın mı?</h3><p>Ona artık mesaj gitmez; mesajları ve kimliği silinir.</p>
+      <div class="dugmeler"><button class="ana-dugme" style="background:var(--kirmizi)" onclick="kapat();bildir(Seri.cikar(window._secili))">Çıkar</button>
+      <button class="ikincil" onclick="kapat()">Vazgeç</button></div>`);
+  }
+
+  function listeAc() {
+    sayfaAc(`<h3>Seri arkadaşların</h3><p>TikTok sohbetlerin okunuyor…</p>`);
+    Seri.listeIste();
+  }
+  window.listeGeldi = function (json) {
+    let adlar = [];
+    try { adlar = JSON.parse(json); } catch (e) {}
+    const kayitli = D.kisiler.map(k => k.ad);
+    kayitli.forEach(a => { if (!adlar.includes(a)) adlar.push(a); });
+    if (!adlar.length) {
+      sayfaAc(`<h3>Sohbetler okunamadı</h3><p>Önce TikTok'a giriş yap; mesajlar sayfası açılınca yeniden dene.</p>
+        <div class="dugmeler"><button class="ana-dugme" onclick="kapat();Seri.tiktokAc()">TikTok'u aç</button></div>`);
+      return;
+    }
+    window._adlar = adlar;
+    sayfaAc(`<h3>Seri arkadaşların</h3><p>Seninle seri yapanları seç (en çok ${D.sinir}).</p>
+      ${adlar.map((a, i) => `<label class="secim"><input type="checkbox" data-i="${i}" ${kayitli.includes(a) ? "checked" : ""}>${kac(a)}</label>`).join("")}
+      <div class="dugmeler"><button class="ana-dugme" onclick="listeKaydet()">Kaydet</button></div>`);
+  };
+  function listeKaydet() {
+    const sec = [...document.querySelectorAll(".secim input:checked")].map(x => window._adlar[+x.dataset.i]);
+    if (sec.length > D.sinir) { bildir("En çok " + D.sinir + " kişi seçebilirsin."); return; }
+    kapat(); bildir(Seri.listeyiKaydet(JSON.stringify(sec)));
+  }
+
+  function guncelleSor() {
+    const g = D.guncelleme || {};
+    sayfaAc(`<h3>Yeni sürüm: ${kac(g.surum)}</h3><p>${kac(g.notlar || "")}</p>
+      <p>Dosya yalnız Seri Bekçisi'nin GitHub sayfasından indirilir ve doğrulanır. Kurulum ekranında son onayı sen verirsin; listen ve girişin silinmez.</p>
+      <div class="dugmeler"><button class="ana-dugme" onclick="kapat();goster('Hazırlanıyor…');Seri.guncelle()">İndir ve kur</button>
+      <button class="ikincil" onclick="kapat()">Sonra</button></div>`);
+  }
+
+  function geriBildirimAc() {
+    sayfaAc(`<h3>Geri bildirim</h3>
+      <p>Bir sorun mu var, bir fikrin mi? Yaz; doğrudan geliştiriciye gider. Uygulama sürümü, telefon modeli ve rastgele kurulum numaran da eklenir, başka bir şey gitmez. Kayıtlar 180 gün saklanır.</p>
+      <p><b>Arkadaşlarının adını ya da kişisel bilgini yazma.</b></p>
+      <textarea id="gbAlan" maxlength="1000" placeholder="Örn. Dün otomatik gönderim olmadı, bildirim gelmedi…" oninput="$('gbSayac').textContent=this.value.length+'/1000'"></textarea>
+      <div class="sayac-yazi" id="gbSayac">0/1000</div>
+      <div class="dugmeler"><button class="ana-dugme" onclick="geriBildirimGonder()">Gönder</button>
+      <button class="ikincil" onclick="kapat()">Vazgeç</button></div>`);
+  }
+  function geriBildirimGonder() {
+    const m = $("gbAlan").value.trim();
+    if (!m) { goster("Bir şey yaz."); return; }
+    kapat(); goster("Gönderiliyor…"); Seri.geriBildirim(m);
+  }
+
+  function kayitAc() { sayfaAc(`<h3>Kayıt</h3><pre>${kac(Seri.kayit())}</pre>`); }
+
+  yenile();
+  setInterval(yenile, 2000);
+</script>
+</body>
+</html>

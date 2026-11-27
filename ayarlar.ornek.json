@@ -1,0 +1,11 @@
+{
+  "arkadaslar": {
+    "TikTokta Gorunen Ad": ["selam", "bugünkü seri"],
+    "Baska Arkadas": []
+  },
+  "emojiler": ["🔥", "👋", "✨"],
+  "telegram": {
+    "bot_token": "",
+    "chat_id": ""
+  }
+}

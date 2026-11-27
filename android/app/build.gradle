@@ -1,0 +1,40 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.seribekcisi.kesif"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.seribekcisi.kesif"
+        minSdk 26
+        targetSdk 35
+        versionCode 13
+        versionName "0.8.0"
+    }
+    // Ürün imzası sunucudaki dosyadan (depoya girmez). Her sürüm aynı anahtarla imzalanmalı, yoksa güncelleme kurulmaz.
+    def imza = new File(System.getProperty("user.home"), "android/imza.properties")
+    signingConfigs {
+        if (imza.exists()) {
+            urun {
+                def p = new Properties()
+                imza.withInputStream { p.load(it) }
+                storeFile new File(p.storeFile)
+                storePassword p.storePassword
+                keyAlias p.keyAlias
+                keyPassword p.keyPassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (imza.exists()) signingConfig signingConfigs.urun
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.json:json:20240303"  // Android'in org.json'u JVM testinde boş taslaktır
+}

@@ -1,0 +1,16 @@
+name = "seri-bekcisi-rapor"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
+
+# Nabız (bilgisayar kapalıyken uyarı). Kurulum: rapor/NABIZ.md
+# [triggers]
+# crons = ["0 20 * * *"]  # 23:00 Türkiye: Gece 12'den önce telefondan yazmaya vakit kalsın
+# KV: nabız, sayaçlar ve geri bildirimler (180 gün)
+[[kv_namespaces]]
+binding = "SERI"
+id = "78c6ca5b7cc3476b8c45ad85a02da03b"
+
+[observability]
+enabled = false

@@ -1,0 +1,18 @@
+{
+  "son_surum": "0.4.1",
+  "indirme": "https://github.com/Rimgoen/seri-bekcisi/releases/latest",
+  "seciciler": {
+    "sohbet": "[data-e2e=\"dm-new-conversation-item\"]",
+    "ad": "[data-e2e=\"dm-new-conversation-nickname\"]",
+    "baslik": "[data-e2e=\"dm-new-chat-nickname\"]",
+    "kutu": "[data-e2e=\"message-input-area\"] [contenteditable=\"true\"]",
+    "mesaj": "[data-e2e=\"dm-new-message-text\"]"
+  },
+  "android": {
+    "surum": "0.8.0",
+    "kod": 13,
+    "apk": "https://github.com/Rimgoen/seri-bekcisi/releases/download/v0.8.0/SeriBekcisi.apk",
+    "sha256": "095c4b4e35d1ef96d1882159219ff107ce0803c04fb3f60c10f408f65c867ddd",
+    "notlar": "İlk herkese açık sürüm: uygulama içi güncelleme ve geri bildirim."
+  }
+}
